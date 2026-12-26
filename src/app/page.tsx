@@ -25,7 +25,7 @@ export default function Home() {
     >
       <Topo isDark={isDark} onToggleTheme={handleToggleTheme} />
       <main className="w-full flex-1 flex flex-col">
-        <SecaoBanner />
+        <SecaoBanner isDark={isDark} />
         <SecaoExperienciaTrabalho isDark={isDark} />
       </main>
       <Rodape isDark={isDark} />

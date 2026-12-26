@@ -10,8 +10,10 @@ export interface TopoProps {
 export default function Topo({ isDark, onToggleTheme }: TopoProps) {
   return (
     <header
-      className={`w-full h-[10vh] min-h-[64px] p-[20px] flex items-center justify-between transition-colors duration-300 ${
-        isDark ? "bg-[#252525]" : "bg-[#FFFFFF]"
+      className={`sticky top-0 z-50 w-full h-[10vh] min-h-[64px] p-[20px] flex items-center justify-between border-b backdrop-blur-md transition-colors duration-300 ${
+        isDark
+          ? "bg-[#252525]/85 border-white/10"
+          : "bg-white/90 border-black/5 dark:bg-[#252525]/85 dark:border-white/10"
       }`}
     >
       <span
