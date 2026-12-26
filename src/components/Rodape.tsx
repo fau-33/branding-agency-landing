@@ -10,6 +10,7 @@ import {
 export interface RodapeProps {
   isDark?: boolean;
   autor?: string;
+  portfolioUrl?: string;
 }
 
 const SOCIAL_LINKS = [
@@ -53,7 +54,8 @@ const SOCIAL_LINKS = [
 
 export default function Rodape({
   isDark = false,
-  autor = "Flávio",
+  autor = "Flávio Félix",
+  portfolioUrl = "https://portfolio-flavio-phi.vercel.app/",
 }: RodapeProps) {
   return (
     <footer
@@ -109,7 +111,14 @@ export default function Rodape({
       >
         <p>
           Copyright 2022 &copy;{" "}
-          <span className="text-[#feb633] font-medium">{autor}</span>
+          <a
+            href={portfolioUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#feb633] font-medium hover:underline underline-offset-4 transition-opacity hover:opacity-90"
+          >
+            {autor}
+          </a>
         </p>
       </div>
     </footer>
