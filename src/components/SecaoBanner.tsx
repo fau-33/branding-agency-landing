@@ -7,7 +7,8 @@ export interface SecaoBannerProps {
 export default function SecaoBanner({ isDark = false }: SecaoBannerProps) {
   return (
     <section
-      className={`w-full h-[90vh] min-h-[540px] flex flex-col lg:flex-row transition-colors duration-300 ${
+      id="inicio"
+      className={`w-full h-[90vh] min-h-[540px] scroll-mt-[10vh] flex flex-col lg:flex-row transition-colors duration-300 ${
         isDark ? "bg-[#252525]" : "bg-[#fafbfc] dark:bg-[#252525]"
       }`}
     >

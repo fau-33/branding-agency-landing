@@ -59,7 +59,8 @@ export default function Rodape({
 }: RodapeProps) {
   return (
     <footer
-      className={`w-full flex flex-col items-center transition-colors duration-300 ${
+      id="contato"
+      className={`w-full scroll-mt-[10vh] flex flex-col items-center transition-colors duration-300 ${
         isDark
           ? "bg-[#252525] text-[#CCCCCC]"
           : "bg-[#FFFFFF] text-[#8a8fa3] dark:bg-[#252525] dark:text-[#CCCCCC]"

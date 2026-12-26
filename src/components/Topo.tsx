@@ -7,21 +7,45 @@ export interface TopoProps {
   onToggleTheme: () => void;
 }
 
+const NAV_LINKS = [
+  { label: "Início", href: "#inicio" },
+  { label: "Experiências", href: "#experiencias" },
+  { label: "Contato", href: "#contato" },
+] as const;
+
 export default function Topo({ isDark, onToggleTheme }: TopoProps) {
   return (
     <header
-      className={`sticky top-0 z-50 w-full h-[10vh] min-h-[64px] p-[20px] flex items-center justify-between border-b backdrop-blur-md transition-colors duration-300 ${
+      className={`sticky top-0 z-50 w-full h-[10vh] min-h-[64px] p-[20px] flex items-center justify-between gap-4 border-b backdrop-blur-md transition-colors duration-300 ${
         isDark
           ? "bg-[#252525]/85 border-white/10"
           : "bg-white/90 border-black/5 dark:bg-[#252525]/85 dark:border-white/10"
       }`}
     >
-      <span
-        className="text-[#feb633] font-bold text-3xl sm:text-4xl tracking-tight leading-none select-none"
-        aria-label="M. Agência de Branding"
+      <a
+        href="#inicio"
+        className="text-[#feb633] font-bold text-3xl sm:text-4xl tracking-tight leading-none select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#feb633]"
+        aria-label="M. Agência de Branding — ir para o início"
       >
         M.
-      </span>
+      </a>
+
+      <nav
+        aria-label="Navegação principal"
+        className="hidden sm:flex items-center gap-6 md:gap-8"
+      >
+        {NAV_LINKS.map(({ label, href }) => (
+          <a
+            key={href}
+            href={href}
+            className={`text-sm font-medium tracking-wide transition-colors duration-200 hover:text-[#feb633] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#feb633] ${
+              isDark ? "text-[#CCCCCC]" : "text-[#32333c]/85 dark:text-[#CCCCCC]"
+            }`}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
 
       <button
         type="button"

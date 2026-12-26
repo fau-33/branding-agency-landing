@@ -33,7 +33,8 @@ export default function SecaoExperienciaTrabalho({
 }: SecaoExperienciaTrabalhoProps) {
   return (
     <section
-      className={`w-full px-[20px] py-[100px] flex flex-col items-center gap-[50px] transition-colors duration-300 ${
+      id="experiencias"
+      className={`w-full scroll-mt-[10vh] px-[20px] py-[100px] flex flex-col items-center gap-[50px] transition-colors duration-300 ${
         isDark
           ? "bg-[#393838] text-[#CCCCCC]"
           : "bg-[#f6f8fc] text-[#32333c] dark:bg-[#393838] dark:text-[#CCCCCC]"
