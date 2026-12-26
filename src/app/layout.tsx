@@ -9,10 +9,36 @@ const poppins = Poppins({
   display: "swap",
 });
 
+const siteTitle = "M. — Agência de Branding e Design Digital";
+const siteDescription =
+  "Ajudamos a criar uma personalidade digital construindo sua marca no ambiente online utilizando estratégias, ferramentas e tecnologias personalizadas.";
+
 export const metadata: Metadata = {
-  title: "M. — Agência de Branding e Design Digital",
-  description:
-    "Ajudamos a criar uma personalidade digital construindo sua marca no ambiente online utilizando estratégias, ferramentas e tecnologias personalizadas.",
+  metadataBase: new URL("https://branding-agency-landing.vercel.app"),
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    url: "/",
+    siteName: "M. Agência de Branding",
+    locale: "pt_BR",
+    type: "website",
+    images: [
+      {
+        url: "/banner.jpg",
+        width: 856,
+        height: 757,
+        alt: "M. — Agência de Branding e Design Digital",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/banner.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
