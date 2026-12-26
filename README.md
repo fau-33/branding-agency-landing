@@ -115,3 +115,9 @@ branding-agency-landing/
 ├── package.json
 └── tsconfig.json
 ```
+
+---
+
+## Autor
+
+Desenvolvido por [Flávio Félix](https://portfolio-flavio-phi.vercel.app/) • [GitHub](https://github.com/fau-33)
