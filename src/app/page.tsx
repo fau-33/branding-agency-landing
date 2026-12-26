@@ -1,20 +1,59 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import Rodape from "@/components/Rodape";
 import SecaoBanner from "@/components/SecaoBanner";
 import SecaoExperienciaTrabalho from "@/components/SecaoExperienciaTrabalho";
 import Topo from "@/components/Topo";
 
+const THEME_STORAGE_KEY = "theme";
+const THEME_CHANGE_EVENT = "branding-agency-theme-change";
+
+function getClientThemeSnapshot(): boolean {
+  const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+  if (savedTheme === "dark") return true;
+  if (savedTheme === "light") return false;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+function getServerThemeSnapshot(): boolean {
+  return false;
+}
+
+function subscribeToTheme(callback: () => void): () => void {
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === THEME_STORAGE_KEY) {
+      callback();
+    }
+  };
+
+  window.addEventListener("storage", handleStorage);
+  window.addEventListener(THEME_CHANGE_EVENT, callback);
+  mediaQuery.addEventListener("change", callback);
+
+  return () => {
+    window.removeEventListener("storage", handleStorage);
+    window.removeEventListener(THEME_CHANGE_EVENT, callback);
+    mediaQuery.removeEventListener("change", callback);
+  };
+}
+
 export default function Home() {
-  const [isDark, setIsDark] = useState(false);
+  const isDark = useSyncExternalStore(
+    subscribeToTheme,
+    getClientThemeSnapshot,
+    getServerThemeSnapshot,
+  );
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
   }, [isDark]);
 
   const handleToggleTheme = () => {
-    setIsDark((prev) => !prev);
+    const nextTheme = isDark ? "light" : "dark";
+    window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   };
 
   return (
