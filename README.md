@@ -7,6 +7,10 @@
 
 Landing page moderna e responsiva desenvolvida para uma agência de branding e design digital, com alternância fluida entre **tema claro e escuro**, tipografia **Poppins** otimizada via `next/font/google` e arquitetura modular em React + TypeScript.
 
+## Preview
+
+<p align="center"><img src="docs/demo.gif" alt="Demonstração do projeto" width="800" /></p>
+
 ## Demo ao Vivo
 
 Acesse a aplicação publicada em produção na Vercel:
