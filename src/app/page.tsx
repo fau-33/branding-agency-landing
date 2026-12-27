@@ -59,7 +59,9 @@ export default function Home() {
   return (
     <div
       className={`min-h-screen w-full flex flex-col overflow-x-hidden transition-colors duration-300 ${
-        isDark ? "dark bg-[#252525] text-[#CCCCCC]" : "bg-[#FFFFFF] text-[#32333c]"
+        isDark
+          ? "dark bg-[#252525] text-[#CCCCCC]"
+          : "bg-[#FFFFFF] text-[#32333c] dark:bg-[#252525] dark:text-[#CCCCCC]"
       }`}
     >
       <Topo isDark={isDark} onToggleTheme={handleToggleTheme} />

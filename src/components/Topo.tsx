@@ -55,7 +55,7 @@ export default function Topo({ isDark, onToggleTheme }: TopoProps) {
         className={`w-10 h-10 rounded-full border flex items-center justify-center cursor-pointer transition-colors duration-200 ${
           isDark
             ? "border-[#CCCCCC] text-[#feb633] hover:bg-[#393838]"
-            : "border-[#747272] text-[#022144] hover:bg-[#f6f8fc]"
+            : "border-[#747272] text-[#022144] hover:bg-[#f6f8fc] dark:border-[#CCCCCC] dark:text-[#feb633] dark:hover:bg-[#393838]"
         }`}
       >
         {isDark ? (
